@@ -49,8 +49,20 @@ inductive Keyword where
 def parameter («end» : Std.U32) : Result Std.U32 := do
   ok «end»
 
+/-- [lean_keywords::contract_parameters]:
+    Source: 'tests/src/lean-keywords.rs', lines 36:0-38:1
+    Visibility: public -/
+def contract_parameters
+  («given» : Std.U32) («requires» : Std.U32) («ensures» : Std.U32)
+  («throws» : Std.U32) :
+  Result Std.U32
+  := do
+  let i ← «given» + «requires»
+  let i1 ← i + «ensures»
+  i1 + «throws»
+
 /-- [lean_keywords::pattern]:
-    Source: 'tests/src/lean-keywords.rs', lines 35:0-40:1
+    Source: 'tests/src/lean-keywords.rs', lines 41:0-46:1
     Visibility: public -/
 def pattern (e : Enum) : Result Std.U32 := do
   match e with
@@ -58,7 +70,7 @@ def pattern (e : Enum) : Result Std.U32 := do
   | Enum.Other other => ok other
 
 /-- [lean_keywords::variant]:
-    Source: 'tests/src/lean-keywords.rs', lines 43:0-48:1
+    Source: 'tests/src/lean-keywords.rs', lines 49:0-54:1
     Visibility: public -/
 def variant (k : Keyword) : Result Std.U32 := do
   match k with
@@ -66,31 +78,31 @@ def variant (k : Keyword) : Result Std.U32 := do
   | Keyword.Other x => ok x
 
 /-- [lean_keywords::make_variant]:
-    Source: 'tests/src/lean-keywords.rs', lines 50:0-52:1
+    Source: 'tests/src/lean-keywords.rs', lines 56:0-58:1
     Visibility: public -/
 def make_variant (x : Std.U32) : Result Keyword := do
   ok (Keyword.end x)
 
 /-- [lean_keywords::type_variable]:
-    Source: 'tests/src/lean-keywords.rs', lines 56:0-58:1
+    Source: 'tests/src/lean-keywords.rs', lines 62:0-64:1
     Visibility: public -/
 def type_variable {«end» : Type _} (x : «end») : Result «end» := do
   ok x
 
 /-- [lean_keywords::field]:
-    Source: 'tests/src/lean-keywords.rs', lines 60:0-62:1
+    Source: 'tests/src/lean-keywords.rs', lines 66:0-68:1
     Visibility: public -/
 def field (s : Struct) : Result Std.U32 := do
   ok s.end
 
 /-- [lean_keywords::{lean_keywords::Struct}::end]:
-    Source: 'tests/src/lean-keywords.rs', lines 65:4-67:5
+    Source: 'tests/src/lean-keywords.rs', lines 71:4-73:5
     Visibility: public -/
 def Struct.impl.end (self : Struct) : Result Std.U32 := do
   ok self.start
 
 /-- [lean_keywords::Rec]
-    Source: 'tests/src/lean-keywords.rs', lines 72:0-75:1
+    Source: 'tests/src/lean-keywords.rs', lines 78:0-81:1
     Visibility: public -/
 inductive Rec where
 | mk : Option Rec → Std.U32 → Rec

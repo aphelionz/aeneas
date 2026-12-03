@@ -31,6 +31,12 @@ pub fn parameter(end: u32) -> u32 {
     end
 }
 
+/// `given`, `requires`, `ensures` and `throws` are not tokens, but Lean forbids them in the
+/// binders of a `def` (they start its contract clauses).
+pub fn contract_parameters(given: u32, requires: u32, ensures: u32, throws: u32) -> u32 {
+    given + requires + ensures + throws
+}
+
 /// Same for a binder introduced by a pattern.
 pub fn pattern(e: Enum) -> u32 {
     match e {

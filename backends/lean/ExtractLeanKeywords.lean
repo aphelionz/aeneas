@@ -32,9 +32,17 @@ def isIdShaped (s : String) : Bool :=
   | [] => false
   | c :: cs => isIdFirst c && cs.all isIdRest
 
-/-- The identifier-shaped tokens of `env`'s parser token table, sorted. -/
+/-- Words that Lean rejects as identifiers in some positions, although they are not in the token
+    table: the parser reads them with `nonReservedSymbol`. `given`, `requires`, `ensures` and
+    `throws` start the contract clauses of a `def`, and `Lean.Parser.Command.optDeclSig` forbids
+    them in the binders and the type of a `def`. -/
+def nonReservedKeywords : Array String := #["ensures", "given", "requires", "throws"]
+
+/-- The identifier-shaped tokens of `env`'s parser token table and the `nonReservedKeywords`,
+    sorted. -/
 def extractKeywords (env : Environment) : Array String :=
-  (getTokenTable env).values.filter isIdShaped
+  let tokens := (getTokenTable env).values.filter isIdShaped
+  tokens ++ nonReservedKeywords.filter (!tokens.contains ·)
     |>.qsort (fun a b => compare a b matches .lt)
 
 /-! ## Render -/
